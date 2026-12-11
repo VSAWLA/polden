@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+	<meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>отправь заявку</title>
+</head>
+<body id="body-order">
+    <img class="branches" src="img/branch-up-dates.png" alt="">
+    <img class="branches" src="img/branch-down-dates.png" alt="">
+    <section id="final-form">
+        <div class="title">
+                <h2>заполнение данных</h2>
+                <img class="title-img" src="img/dates.png" alt="title">
+            </div>
+            <section id="booking">
+                <div class="wrapper">
+                    <form class="booking-form" id="booking-form">
+                        <img class="feather" src="img/feather-left.png" alt="">
+                        <img class="feather" src="img/feather-right.png" alt="">
+                        <div class="booking-step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <div class="booking-question">
+                                    Кого Вы записываете?
+                                </div>
+                                <div class="booking-choice">
+                                    <label class="booking-checkbox">
+                                        <input type="radio" name="person" value="self" required>
+                                        <span class="checkbox-square"></span>
+                                        <span>себя</span>
+                                    </label>
+                                    <label class="booking-checkbox">
+                                        <input type="radio" name="person" value="child">
+                                        <span class="checkbox-square"></span>
+                                        <span>ребёнка</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="booking-step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <div class="booking-row">
+                                    <input
+                                        type="text"
+                                        name="firstName"
+                                        placeholder="Ваше имя"
+                                        autocomplete="given-name"
+                                        required
+                                    >
+                                    <input
+                                        type="text"
+                                        name="lastName"
+                                        placeholder="Ваша фамилия"
+                                        autocomplete="family-name"
+                                        required
+                                    >
+                                </div>
+                                <div class="child-fields" id="child-fields" inert>
+                                    <div class="child-fields-inner">
+                                        <span class="substep-number">2.2</span>
+                                        <div class="child-info">
+                                            <div class="booking-row">
+                                                <input
+                                                    type="text"
+                                                    name="childFirstName"
+                                                    placeholder="Имя ребёнка"
+                                                    disabled
+                                                >
+                                                <input
+                                                    type="text"
+                                                    name="childLastName"
+                                                    placeholder="Фамилия ребёнка"
+                                                    disabled
+                                                >
+                                            </div>
+                                            <div class="booking-row">
+                                                <div class="booking-select">
+                                                    <select
+                                                        name="childAge"
+                                                        id="child-age"
+                                                        disabled
+                                                    >
+                                                        <option value="">
+                                                            Возраст ребёнка
+                                                        </option>
+                                                    </select>
+                                                    <img
+                                                        class="select-arrow"
+                                                        src="img/golden-little-arrow.svg"
+                                                        alt=""
+                                                    >
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="booking-step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <div class="booking-icon-field">
+                                    <img
+                                        src="img/phone-icon.png"
+                                        alt=""
+                                    >
+                                    <input
+                                        type="tel"
+                                        name="phone"
+                                        id="booking-phone"
+                                        placeholder="Номер телефона"
+                                        autocomplete="tel"
+                                        inputmode="tel"
+                                        required
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                        <div class="booking-step">
+                            <span class="step-number">4</span>
+                            <div class="step-content">
+                                <div class="booking-select group-select">
+                                    <img
+                                        class="field-icon"
+                                        src="img/company-order.png"
+                                        alt=""
+                                    >
+                                    <select
+                                        name="group"
+                                        id="booking-group"
+                                        required
+                                    >
+                                        <option value="" disabled selected>
+                                            Группа
+                                        </option>
+                                    </select>
+                                    <img
+                                        class="select-arrow"
+                                        src="img/golden-little-arrow.svg"
+                                        alt=""
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                        <div class="personal-consent">
+
+    <div class="consent-row">
+
+        <input
+            type="checkbox"
+            id="personal-consent"
+            name="personal_consent"
+            value="yes"
+            required
+        >
+
+        <label for="personal-consent">
+            Я даю
+            <a href="consent.html" target="_blank"
+               rel="noopener noreferrer">
+                согласие на обработку персональных данных
+            </a>
+            в целях рассмотрения заявки и записи
+            на тренировку.
+        </label>
+
+    </div>
+
+    <a href="privacy.html"
+       class="privacy-link"
+       target="_blank"
+       rel="noopener noreferrer">
+        Политика обработки персональных данных
+    </a>
+
+</div>
+                        <div class="booking-submit">
+                            <hr>
+                            <img src="img/golden-star.svg" alt="">
+                            <button type="submit">
+                                Записаться
+                                <img src="img/black-arrow.svg" alt="">
+                            </button>
+                            <img src="img/golden-star.svg" alt="">
+                            <hr>
+                        </div>
+                    </form>
+                </div>
+            </section>
+    </section>
+<script src="schedule.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
