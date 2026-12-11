@@ -246,12 +246,12 @@ nav a {
     );
     margin: 0 auto;
 }
-.adv-block {
+.achievement-block {
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
 }
-.adv-block > span:nth-of-type(1) {
+.achievement-block > span:nth-of-type(1) {
     font-weight: 400;
 }
 #about {

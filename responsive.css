@@ -319,13 +319,13 @@ select:focus-visible, textarea:focus-visible { outline: 2px solid #AA8846; outli
     #hero .intro > p { max-width: 53%; font-size: 1rem; }
     .icons-hero { width: 53%; font-size: .875rem; }
     .icons-wrapper img { width: 1.75rem; }
-    .icons-wrapper br, .adv-block br, .p-style br { display: none; }
+    .icons-wrapper br, .achievement-block br, .p-style br { display: none; }
     .buttons-hero { max-width: 100%; width: 100%; margin-top: 1.5rem; }
     .buttons-hero button { justify-content: center; }
     .advantages-wrapper { width: 100%; margin-top: 1.5rem; }
     .advantages { justify-content: space-around; font-size: .875rem; }
-    .adv-block { flex: 1; gap: .5rem; text-align: center; }
-    .adv-block > span:first-child { font-size: 1.25rem; }
+    .achievement-block { flex: 1; gap: .5rem; text-align: center; }
+    .achievement-block > span:first-child { font-size: 1.25rem; }
     .title { gap: 1rem; }
     .title h2 { flex-shrink: 0; font-size: .9rem; }
     .title hr { flex: 1; min-width: 0; }
@@ -438,8 +438,8 @@ select:focus-visible, textarea:focus-visible { outline: 2px solid #AA8846; outli
     .buttons-hero button {font-size: 0.875rem;padding: 0.875rem 1rem;}
     .advantages-wrapper {width: 100%;}
     .advantages {width: 100%;gap: 0.75rem;}
-    .adv-block {flex: 1;min-width: 0;font-size: 0.875rem;}
-    .adv-block br {display: none;}
+    .achievement-block {flex: 1;min-width: 0;font-size: 0.875rem;}
+    .achievement-block br {display: none;}
 }
 @media (max-width: 767px) {
     .part-list {width: 100%;gap: 0.75rem 1rem;margin-left: 0;}
