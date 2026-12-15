@@ -65,7 +65,7 @@
                     </div>
                 <div class="buttons-hero">
                     <button type="button" onclick="window.location.href='order.html'">Записаться на занятие<img src="img/black-arrow.svg" alt="arrow"></button>
-                    <button type="button"><img src="img/black-triangle.svg" alt="play">О студии</button>
+                    <button id="open-studio-video" type="button"><img src="img/black-triangle.svg" alt="play">Студия</button>
                 </div>
                 <div class="advantages-wrapper">
                     <img src="img/branch-left.png" alt="branch">
@@ -452,8 +452,6 @@
                 поддерживают и помогают достигать результатов
             </p>
         </div>
-
-
             <div class="director-block">
                 <div class="wrapper">
                     <div class="icons-director">
@@ -520,11 +518,7 @@
                     </div>
                 </div>
             </div>
-
-
-
         <div class="wrapper">
-
             <div class="slider-coach">
                 <button type="button" class="prev"><img src="img/prev.png" alt="arrow"></button>
                 <div class="all-card">
@@ -939,26 +933,19 @@
         <img src="img/branch-contact.png" alt="icon">
     </section>
     <dialog id="group-modal" class="group-modal">
-
     <div class="group-modal-content">
-
         <button type="button"
                 class="group-modal-close"
                 aria-label="Закрыть окно">
             &times;
         </button>
-
         <div class="group-modal-title">
             <span>Информация о группе</span>
             <hr>
         </div>
-
         <h3 id="modal-group-name"></h3>
-
         <span id="modal-group-age"></span>
-
         <div class="group-modal-info">
-
             <div class="modal-info-item">
                 <span>Дни тренировок</span>
                 <p id="modal-group-days"></p>
@@ -973,37 +960,85 @@
                 <span>Свободные места</span>
                 <p id="modal-group-places"></p>
             </div>
-
         </div>
-
         <hr>
-
         <div class="modal-coach">
             <span>Тренер группы</span>
-
             <h4 id="modal-coach-name"></h4>
-
             <a href="#coach" id="modal-coach-link">
                 Узнать подробнее о тренере
                 &#8599;
             </a>
         </div>
-
         <hr>
-
         <div class="modal-clothes">
             <h4>Одежда для занятий</h4>
             <p id="modal-group-clothes"></p>
         </div>
-        
         <a href="order.html" id="modal-booking">
             Записаться в эту группу
             &#8594;
         </a>
-
     </div>
-
 </dialog>
+<div class="footer-legal">
+    <a href="privacy.html">
+        Политика обработки персональных данных
+    </a>
+</div>
+<dialog id="studio-video-modal"
+        class="studio-video-modal"
+        aria-labelledby="studio-video-title">
+    <div class="studio-video-header">
+        <span id="studio-video-title">
+            Где нас найти
+        </span>
+        <button
+            type="button"
+            class="studio-video-close"
+            aria-label="Закрыть видео"
+        >
+            <svg width="24" height="24" viewBox="0 0 24 24">
+                <path
+                    d="M5 5L19 19M19 5L5 19"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                />
+            </svg>
+        </button>
+    </div>
+    <video
+        id="studio-video"
+        controls
+        playsinline
+        preload="none"
+    >
+        <source src="video.mp4" type="video/mp4">
+        Ваш браузер не поддерживает воспроизведение видео.
+    </video>
+    <p id="studio-video-error" hidden>
+        Не удалось воспроизвести видео.
+        Попробуйте открыть сайт в другом браузере.
+    </p>
+</dialog>
+</dialog>
+<button
+    type="button"
+    id="scroll-to-top"
+    aria-label="Вернуться наверх"
+>
+    <svg width="24" height="24" viewBox="0 0 24 24"
+         fill="none">
+        <path
+            d="M12 20V4M5 11L12 4L19 11"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        />
+    </svg>
+</button>
 <script src="schedule.js"></script>
 <script src="script.js"></script>
 </body>

@@ -147,9 +147,7 @@
                             </div>
                         </div>
                         <div class="personal-consent">
-
     <div class="consent-row">
-
         <input
             type="checkbox"
             id="personal-consent"
@@ -157,7 +155,6 @@
             value="yes"
             required
         >
-
         <label for="personal-consent">
             Я даю
             <a href="consent.html" target="_blank"
@@ -167,16 +164,13 @@
             в целях рассмотрения заявки и записи
             на тренировку.
         </label>
-
     </div>
-
     <a href="privacy.html"
        class="privacy-link"
        target="_blank"
        rel="noopener noreferrer">
         Политика обработки персональных данных
     </a>
-
 </div>
                         <div class="booking-submit">
                             <hr>
@@ -192,6 +186,41 @@
                 </div>
             </section>
     </section>
+<dialog class="booking-dialog" id="booking-success">
+    <div class="booking-dialog-icon success-icon">
+        ✓
+    </div>
+    <h2>Заявка отправлена!</h2>
+    <hr>
+    <p>
+        Благодарим за интерес к нашей студии.
+        В ближайшее время администратор свяжется
+        с Вами для подтверждения записи.
+    </p>
+    <a href="index.html" class="booking-dialog-button">
+        Вернуться на главную
+        <img src="img/black-arrow.svg" alt="">
+    </a>
+</dialog>
+<dialog class="booking-dialog" id="booking-error">
+    <div class="booking-dialog-icon error-icon">
+        !
+    </div>
+    <h2>Не удалось отправить заявку</h2>
+    <hr>
+    <p>
+        Попробуйте отправить заявку ещё раз
+        или свяжитесь с администратором студии.
+        Введённые данные сохранены в анкете.
+    </p>
+    <button
+        type="button"
+        class="booking-dialog-button"
+        onclick="this.closest('dialog').close()"
+    >
+        Вернуться к анкете
+    </button>
+</dialog>
 <script src="schedule.js"></script>
 <script src="script.js"></script>
 </body>

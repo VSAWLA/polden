@@ -1,11 +1,8 @@
 const trainingClothes = {
     aerial: "Облегающая футболка или лонгслив, закрывающие подмышки и поясницу, длинные легинсы. Волосы собраны, украшения сняты.",
-
     pole: "Спортивный топ, короткие облегающие шорты. Волосы собраны, украшения сняты.",
-
     acro: "Удобная облегающая спортивная одежда: футболка, легинсы или спортивные шорты. Волосы собраны."
 };
-
 const groups = [
     {
         id: 1,
@@ -306,17 +303,9 @@ function renderSchedule() {
     scheduleGrid.replaceChildren(fragment);
     if (typeof initGroupHover === "function") initGroupHover();
 }
-
-/* ========================================
-   МОДАЛЬНОЕ ОКНО ГРУППЫ
-======================================== */
-
 function initGroupModal() {
-
     const modal = document.getElementById("group-modal");
-
     if (!modal) return;
-
     const fullDays = [
         "Понедельник",
         "Вторник",
@@ -326,12 +315,10 @@ function initGroupModal() {
         "Суббота",
         "Воскресенье"
     ];
-
     const shortDays = [
         "ПН", "ВТ", "СР", "ЧТ",
         "ПТ", "СБ", "ВС"
     ];
-
     const groupName = document.getElementById("modal-group-name");
     const groupAge = document.getElementById("modal-group-age");
     const groupDays = document.getElementById("modal-group-days");
@@ -341,229 +328,118 @@ function initGroupModal() {
     const coachLink = document.getElementById("modal-coach-link");
     const groupClothes = document.getElementById("modal-group-clothes");
     const bookingButton = document.getElementById("modal-booking");
-
-
-    /* Правильное склонение слова "место" */
-
     function getPlacesText(number) {
-
         const last = number % 10;
         const lastTwo = number % 100;
-
         if (number === 0) {
             return "Нет свободных мест";
         }
-
         if (lastTwo >= 11 && lastTwo <= 14) {
             return `${number} мест`;
         }
-
         if (last === 1) {
             return `${number} место`;
         }
-
         if (last >= 2 && last <= 4) {
             return `${number} места`;
         }
-
         return `${number} мест`;
     }
-
-
-    /* Заполнение модального окна */
-
     function openGroupModal(groupId) {
-
         const group = groups.find(item =>
             String(item.id) === String(groupId)
         );
-
         if (!group) return;
-
-
-        // Название направления
-
         groupName.textContent = group.name;
-
-
-        // Возраст и дополнительная информация
-
         groupAge.textContent = group.extra
             ? `${group.age}+ · ${group.extra}`
             : `Возрастная категория: ${group.age}+`;
-
-
-        // Дни тренировок
-
         const days = [...new Set(
             group.sessions.map(session => session.day)
         )];
-
         groupDays.textContent = days
             .map(day => fullDays[day])
             .join(" / ");
-
-
-        // Время тренировок
-
         const times = [...new Set(
             group.sessions.map(session => session.time)
         )];
-
         if (times.length === 1) {
-
             groupTime.textContent = times[0];
-
         } else {
-
             groupTime.textContent = group.sessions
                 .map(session =>
                     `${shortDays[session.day]} — ${session.time}`
                 )
                 .join(" / ");
-
         }
-
-
-        // Свободные места
-
         groupPlaces.textContent = getPlacesText(group.places);
-
         groupPlaces.classList.toggle(
             "places-available",
             group.places > 0
         );
-
         groupPlaces.classList.toggle(
             "places-unavailable",
             group.places <= 0
         );
-
-
-        // Информация о тренере
-
         coachName.textContent =
             group.coach || "Уточняется у администратора";
-
         coachLink.hidden = !group.coach;
-
-
-        // Одежда для занятий
-
         groupClothes.textContent = group.clothes;
-
-
-        // Кнопка записи
-
         if (group.places > 0) {
-
             bookingButton.href =
                 `order.html?group=${encodeURIComponent(group.id)}`;
-
             bookingButton.textContent =
                 "Записаться в эту группу →";
-
             bookingButton.removeAttribute("aria-disabled");
             bookingButton.removeAttribute("tabindex");
-
         } else {
-
             bookingButton.removeAttribute("href");
-
             bookingButton.textContent =
                 "Нет свободных мест";
-
             bookingButton.setAttribute("aria-disabled", "true");
             bookingButton.setAttribute("tabindex", "-1");
-
         }
-
-
-        // Открытие модального окна
-
         if (!modal.open) {
             modal.showModal();
         }
-
         modal.scrollTop = 0;
-
     }
-
-
-    /* Нажатие на карточку расписания */
-
     document.addEventListener("click", event => {
-
         const lesson = event.target.closest(
             "#schedule .schedule-lesson"
         );
-
         if (!lesson) return;
-
         openGroupModal(lesson.dataset.groupId);
-
     });
-
-
-    /* Закрытие по крестику */
-
     modal.querySelector(".group-modal-close")
         .addEventListener("click", () => {
-
             modal.close();
-
         });
-
-
-    /* Закрытие при нажатии за пределами окна */
-
     modal.addEventListener("click", event => {
-
         if (event.target === modal) {
-
             const rect = modal.getBoundingClientRect();
-
             const outside =
                 event.clientX < rect.left ||
                 event.clientX > rect.right ||
                 event.clientY < rect.top ||
                 event.clientY > rect.bottom;
-
             if (outside) {
                 modal.close();
             }
-
         }
-
     });
-
-
-    /* Переход к блоку тренеров */
-
     coachLink.addEventListener("click", event => {
-
         event.preventDefault();
-
         modal.close();
-
         const coachSection = document.getElementById("coach");
-
         if (coachSection) {
-
             coachSection.scrollIntoView({
                 behavior: "smooth",
                 block: "start"
             });
-
         }
-
     });
-
-
-    /* Запрет перехода при отсутствии мест */
-
     bookingButton.addEventListener("click", event => {
-
         if (
             bookingButton.getAttribute("aria-disabled") === "true"
         ) {
@@ -571,21 +447,12 @@ function initGroupModal() {
         }
 
     });
-
 }
-
-
-/* Инициализация после загрузки HTML */
-
 if (document.readyState === "loading") {
-
     document.addEventListener(
         "DOMContentLoaded",
         initGroupModal
     );
-
 } else {
-
     initGroupModal();
-
 }

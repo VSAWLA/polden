@@ -120,108 +120,27 @@ select:focus-visible, textarea:focus-visible { outline: 2px solid #AA8846; outli
     #hero .wrapper { left: 50%; transform: translateX(-50%); }
     #form { max-width: 120rem; margin-inline: auto; }
 }
-
-
-
-
-
-/* ========================================
-   DIRECTOR — ОБЩАЯ АДАПТАЦИЯ
-======================================== */
-
-#coach .director-block {
-    width: 100%;
-    position: relative;
-    box-sizing: border-box;
-    overflow: hidden;
-}
-
-#coach .director-block .wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-    min-width: 0;
-}
-
-#coach .director-block #maria-pic {
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    margin-left: 12%;
-}
-
-#coach .icons-director {
-    flex-shrink: 0;
-}
-
-#coach .icon-block {
-    align-items: flex-start;
-    gap: clamp(.75rem, 1.5vw, 1.5rem);
-}
-
-#coach .icon-block img {
-    flex-shrink: 0;
-    max-width: clamp(2.5rem, 4vw, 5rem);
-    height: auto;
-    object-fit: contain;
-}
-
-#coach .text-icon {
-    min-width: 0;
-}
-
-#coach .director-description {
-    min-width: 0;
-    box-sizing: border-box;
-}
-
-#coach .director-description h4 {
-    font-size: clamp(1.75rem, 2.5vw, 3rem);
-}
-
-#coach .director-description p {
-    line-height: 1.45;
-}
-
-#coach .director-description .title {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-#coach .director-description .title h2 {
-    flex-shrink: 0;
-}
-
-#coach .director-description .title hr {
-    flex: 1;
-    min-width: 0;
-}
-
+#coach .director-block { width: 100%; position: relative; box-sizing: border-box; overflow: hidden;}
+#coach .director-block .wrapper { position: relative; display: flex;align-items: center; min-width: 0;}
+#coach .director-block #maria-pic {max-width: 100%;height: auto;object-fit: contain;margin-left: 12%;}
+#coach .icons-director {flex-shrink: 0;}
+#coach .icon-block {align-items: flex-start;gap: clamp(.75rem, 1.5vw, 1.5rem);}
+#coach .icon-block img {flex-shrink: 0;max-width: clamp(2.5rem, 4vw, 5rem);height: auto;object-fit: contain;}
+#coach .text-icon { min-width: 0;}
+#coach .director-description {min-width: 0;box-sizing: border-box;}
+#coach .director-description h4 {font-size: clamp(1.75rem, 2.5vw, 3rem);}
+#coach .director-description p {line-height: 1.45;}
+#coach .director-description .title {display: flex;align-items: center;gap: 1rem;}
+#coach .director-description .title h2 {flex-shrink: 0;}
+#coach .director-description .title hr {flex: 1;min-width: 0;}
 @media (max-width: 1800px) {
-
-    #coach .director-description {
-        margin-right: clamp(2rem, 8vw, 13.75rem);
-    }
-
+    #coach .director-description {margin-right: clamp(2rem, 8vw, 13.75rem);}
     #coach .icon-block:nth-of-type(2),
-    #coach .director-description > p:nth-of-type(2) {
-        transform: translateX(clamp(2rem, 6vw, 9.375rem));
-    }
-
-    #coach .director-block #maria-pic {
-        width: 23%;
-    }
-
+    #coach .director-description > p:nth-of-type(2) {transform: translateX(clamp(2rem, 6vw, 9.375rem));}
+    #coach .director-block #maria-pic {width: 23%;}
     #coach .director-description p,
-    #coach .text-icon {
-        font-size: clamp(.85rem, .9vw, 1rem);
-    }
-
+    #coach .text-icon {font-size: clamp(.85rem, .9vw, 1rem);}
 }
-
-
-
 @media (max-width: 1600px), (max-height: 850px) {
     #hero { position: relative; height: auto; min-height: 100vh; padding-bottom: 2rem; overflow: hidden; }
     #hero .wrapper { position: relative; left: auto; transform: none; }
@@ -262,7 +181,6 @@ select:focus-visible, textarea:focus-visible { outline: 2px solid #AA8846; outli
     .icons-form hr { display: none; }
     .contacts-block { width: 90%; padding: 2rem; }
 }
-
 @media (max-width: 1200px) {
     :root { --space-big: 2rem; }
     .header nav { order: 3; width: 100%; justify-content: center; }
@@ -275,7 +193,6 @@ select:focus-visible, textarea:focus-visible { outline: 2px solid #AA8846; outli
     .contacts-block { width: 100%; }
     .feather { display: none; }
     .branches { max-width: 25%; }
-
 }
 @media (max-width: 1023px) {
     #about > img:first-of-type { width: 28%; height: auto; left: 0; transform: translateY(-4rem); pointer-events: none;}
@@ -301,7 +218,6 @@ select:focus-visible, textarea:focus-visible { outline: 2px solid #AA8846; outli
     .contacts-social .social-icon { width: 2rem; height: auto; }
     .contacts-social .social-arrow { width: 1rem; height: auto; }
 }
-
 @media (max-width: 767px) {
     :root { --space-big: 1.25rem; --space-xl: 1.5rem; --space-standart: 2rem; }
     body { overflow-wrap: break-word; }
@@ -562,476 +478,111 @@ select:focus-visible, textarea:focus-visible { outline: 2px solid #AA8846; outli
     #body-order .booking-submit button {max-width: 100%;}
     #body-order .booking-form {gap: 1rem;}
 }
-
-
-
-
-
-/* ========================================
-   DIRECTOR — ДО 1600 PX
-======================================== */
-
 @media (max-width: 1600px) {
-    #coach .director-block {
-        width: 100%;
-        height: auto;
-        overflow: hidden;
-    }
-
-    #coach .director-block .wrapper {
-        display: grid;
-        grid-template-columns:
-            minmax(0, 23fr)
-            minmax(0, 30fr)
-            minmax(0, 47fr);
-
-        align-items: center;
-        gap: clamp(1rem, 1.5vw, 1.5rem);
-
-        padding-top: 2rem;
-        box-sizing: border-box;
-    }
-
-    /* Регалии руководителя */
-
-    #coach .icons-director {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        min-width: 0;
-        gap: 1.5rem;
-    }
-
-    #coach .icon-block {
-        display: flex;
-        align-items: flex-start;
-        gap: .75rem;
-        width: 100%;
-        min-width: 0;
-    }
-
-    #coach .icon-block:nth-of-type(2) {
-        margin: 0;
-        transform: none;
-    }
-
-    #coach .icon-block img {
-        width: 2.5rem;
-        height: 2.5rem;
-        max-width: 2.5rem;
-        object-fit: contain;
-        flex-shrink: 0;
-    }
-
-    #coach .text-icon {
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-        width: auto;
-        min-width: 0;
-        gap: .35rem;
-
-        font-size: .85rem;
-        line-height: 1.4;
-        white-space: normal;
-        overflow-wrap: break-word;
-    }
-
-    #coach .text-icon > span {
-        width: 100%;
-        max-width: 100%;
-        white-space: normal;
-    }
-
-    #coach .text-icon > span:first-of-type {
-        font-size: .95rem;
-        font-weight: 500;
-    }
-
-    #coach .text-icon br {
-        display: none;
-    }
-
-    /* Фотография руководителя */
-
-    #coach .director-block #maria-pic {
-        display: block;
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-        height: auto;
-        object-fit: contain;
-
-        align-self: end;
-        justify-self: center;
-
-        margin: 0;
-        transform: none;
-    }
-
-    /* Описание руководителя */
-
-    #coach .director-description {
-        position: static;
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-
-        margin: 0;
-        padding: 1rem 0 2rem;
-        box-sizing: border-box;
-    }
-
-    /* Заголовок */
-
-    #coach .director-description .title {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: flex-start;
-
-        width: 100%;
-        min-width: 0;
-        gap: 1rem;
-        margin: 0;
-        padding: 0;
-    }
-
-    #coach .director-description .title h2 {
-        width: auto;
-        flex-shrink: 1;
-        font-size: .9rem;
-        white-space: normal;
-        margin: 0;
-    }
-
-    #coach .director-description .title hr {
-        flex: 1;
-        min-width: 0;
-        margin: 0;
-    }
-
-    /* ФИО */
-
-    #coach .director-description h4 {
-        font-size: clamp(1.75rem, 2.3vw, 2.5rem);
-        font-weight: 500;
-        line-height: 1.15;
-        margin: 1.25rem 0;
-    }
-
-    /* Биография */
-
-    #coach .director-description p {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        height: auto;
-
-        font-size: clamp(.9rem, 1vw, 1rem);
-        line-height: 1.5;
-
-        white-space: normal;
-        overflow-wrap: break-word;
-
-        margin: 0;
-        padding: 0;
-        transform: none;
-        box-sizing: border-box;
-    }
-
-    #coach .director-description > p:nth-of-type(2) {
-        margin: 1.25rem 0;
-        transform: none;
-    }
-
-    #coach .director-description p br {
-        display: none;
-    }
-
+    #coach .director-block {width: 100%;height: auto;overflow: hidden;}
+    #coach .director-block .wrapper {display: grid;grid-template-columns:minmax(0, 23fr) minmax(0, 30fr) minmax(0, 47fr);align-items: center;gap: clamp(1rem, 1.5vw, 1.5rem);padding-top: 2rem;box-sizing: border-box;}
+    #coach .icons-director {display: flex;flex-direction: column;width: 100%;min-width: 0;gap: 1.5rem;}
+    #coach .icon-block {display: flex;align-items: flex-start;gap: .75rem;width: 100%;min-width: 0;}
+    #coach .icon-block:nth-of-type(2) {margin: 0;transform: none;}
+    #coach .icon-block img {width: 2.5rem;height: 2.5rem;max-width: 2.5rem;object-fit: contain;flex-shrink: 0;}
+    #coach .text-icon {display: flex;flex-direction: column;flex: 1;width: auto;min-width: 0;gap: .35rem;font-size: .85rem;line-height: 1.4;white-space: normal;overflow-wrap: break-word;}
+    #coach .text-icon > span {width: 100%;max-width: 100%;white-space: normal;}
+    #coach .text-icon > span:first-of-type {font-size: .95rem;font-weight: 500;}
+    #coach .text-icon br {display: none;}
+    #coach .director-block #maria-pic {display: block;width: 100%;min-width: 0;max-width: 100%;height: auto;object-fit: contain;align-self: end;justify-self: center;margin: 0;transform: none;}
+    #coach .director-description {position: static;width: 100%;min-width: 0;max-width: 100%;margin: 0;padding: 1rem 0 2rem;box-sizing: border-box;}
+    #coach .director-description .title {display: flex;flex-direction: row;align-items: center;justify-content: flex-start;width: 100%;min-width: 0;gap: 1rem;margin: 0;padding: 0;}
+    #coach .director-description .title h2 {width: auto;flex-shrink: 1;font-size: .9rem;white-space: normal;margin: 0;}
+    #coach .director-description .title hr {flex: 1;min-width: 0;margin: 0;}
+    #coach .director-description h4 {font-size: clamp(1.75rem, 2.3vw, 2.5rem);font-weight: 500;line-height: 1.15;margin: 1.25rem 0;}
+    #coach .director-description p {width: 100%;max-width: 100%;min-width: 0;height: auto;font-size: clamp(.9rem, 1vw, 1rem);line-height: 1.5;white-space: normal;overflow-wrap: break-word;margin: 0;padding: 0;transform: none;box-sizing: border-box;}
+    #coach .director-description > p:nth-of-type(2) {margin: 1.25rem 0;transform: none;}
+    #coach .director-description p br {display: none;}
 }
-
 @media (max-width: 1200px) {
-
-    #coach .director-block .wrapper {
-        grid-template-columns:
-            minmax(0, .85fr)
-            minmax(0, 1.15fr);
-
-        grid-template-areas:
-            "photo description"
-            "icons icons";
-
-        gap: 2rem;
-        padding-block: 2rem;
-    }
-
-    #coach .director-block #maria-pic {
-        grid-area: photo;
-        width: 100%;
-        max-width: 28rem;
-        align-self: center;
-        justify-self: center;
-    }
-
-    #coach .director-description {
-        grid-area: description;
-        padding: 0;
-    }
-
-    #coach .icons-director {
-        grid-area: icons;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        align-items: start;
-        gap: 1.5rem;
-
-        border-top: 1px solid rgba(204, 165, 90, .4);
-        padding-top: 2rem;
-    }
-
+    #coach .director-block .wrapper {grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-areas:"photo description" "icons icons";gap: 2rem;padding-block: 2rem;}
+    #coach .director-block #maria-pic {grid-area: photo;width: 100%;max-width: 28rem;align-self: center;justify-self: center;}
+    #coach .director-description {grid-area: description;padding: 0;}
+    #coach .icons-director {grid-area: icons;display: grid;grid-template-columns: repeat(3, minmax(0, 1fr));align-items: start;gap: 1.5rem;border-top: 1px solid rgba(204, 165, 90, .4);padding-top: 2rem;}
     #coach .icon-block,
-    #coach .icon-block:nth-of-type(2) {
-        margin: 0;
-        transform: none;
-    }
-
-    #coach .director-description h4 {
-        font-size: clamp(1.75rem, 3vw, 2.5rem);
-    }
-
-    #coach .icon-block img {
-        width: 3rem;
-        height: 3rem;
-        max-width: 3rem;
-    }
-
+    #coach .icon-block:nth-of-type(2) {margin: 0;transform: none;}
+    #coach .director-description h4 {font-size: clamp(1.75rem, 3vw, 2.5rem);}
+    #coach .icon-block img {width: 3rem;height: 3rem;max-width: 3rem;}
 }
-
-
 @media (max-width: 800px) {
-
-    #coach .director-block .wrapper {
-        grid-template-columns: minmax(0, 1fr);
-
-        grid-template-areas:
-            "photo"
-            "description"
-            "icons";
-
-        gap: 1.5rem;
-        padding: 2rem 1.5rem;
-    }
-
-    #coach .director-block #maria-pic {
-        width: 65%;
-        max-width: 22rem;
-        margin: 0 auto;
-    }
-
-    #coach .director-description {
-        width: 100%;
-    }
-
-    #coach .director-description .title {
-        justify-content: center;
-    }
-
-    #coach .director-description h4 {
-        text-align: center;
-        font-size: 2.25rem;
-        margin: 1rem 0 1.5rem;
-    }
-
-    #coach .director-description p {
-        font-size: .95rem;
-        line-height: 1.6;
-    }
-
-    #coach .icons-director {
-        gap: 1rem;
-    }
-
-    #coach .icon-block {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-
-    #coach .icon-block img {
-        width: 3rem;
-        height: 3rem;
-        max-width: 3rem;
-        object-fit: contain;
-    }
-
-    #coach .text-icon {
-        font-size: .85rem;
-    }
-
+    #coach .director-block .wrapper {grid-template-columns: minmax(0, 1fr);grid-template-areas: "photo" "description" "icons";gap: 1.5rem;padding: 2rem 1.5rem;}
+    #coach .director-block #maria-pic {width: 65%;max-width: 22rem;margin: 0 auto;}
+    #coach .director-description {width: 100%;}
+    #coach .director-description .title {justify-content: center;}
+    #coach .director-description h4 {text-align: center;font-size: 2.25rem;margin: 1rem 0 1.5rem;}
+    #coach .director-description p {font-size: .95rem;line-height: 1.6;}
+    #coach .icons-director {gap: 1rem;}
+    #coach .icon-block {flex-direction: column;align-items: center;text-align: center;}
+    #coach .icon-block img {width: 3rem;height: 3rem;max-width: 3rem;object-fit: contain;}
+    #coach .text-icon {font-size: .85rem;}
 }
-
 @media (max-width: 600px) {
-
-    #coach .director-block .wrapper {
-        padding: 1.5rem 1.25rem 2rem;
-        gap: 1.5rem;
-    }
-
-    #coach .director-block #maria-pic {
-        width: 80%;
-        max-width: 19rem;
-    }
-
-    #coach .director-description h4 {
-        font-size: clamp(1.75rem, 6vw, 2.25rem);
-    }
-
-    #coach .director-description .title h2 {
-        font-size: .85rem;
-        white-space: normal;
-    }
-
-    #coach .director-description p {
-        font-size: .9rem;
-        line-height: 1.6;
-        overflow-wrap: break-word;
-    }
-
-    #coach .director-description > p:nth-of-type(2) {
-        margin: 1rem 0;
-    }
-
-    #coach .icons-director {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1.5rem;
-        padding-top: 1.5rem;
-    }
-
-    #coach .icon-block {
-        display: grid;
-        grid-template-columns: 3rem minmax(0, 1fr);
-        align-items: center;
-        gap: 1rem;
-        text-align: left;
-    }
-
-    #coach .icon-block img {
-        width: 2.75rem;
-        height: 2.75rem;
-        max-width: 2.75rem;
-        justify-self: center;
-    }
-
-    #coach .text-icon {
-        font-size: .9rem;
-        gap: .35rem;
-    }
-
-    #coach .text-icon > span:first-child {
-        color: var(--yellow);
-        font-size: 1rem;
-        font-weight: 500;
-    }
-
+    #coach .director-block .wrapper {padding: 1.5rem 1.25rem 2rem;gap: 1.5rem;}
+    #coach .director-block #maria-pic {width: 80%;max-width: 19rem;}
+    #coach .director-description h4 {font-size: clamp(1.75rem, 6vw, 2.25rem);}
+    #coach .director-description .title h2 {font-size: .85rem;white-space: normal;}
+    #coach .director-description p {font-size: .9rem;line-height: 1.6;overflow-wrap: break-word;}
+    #coach .director-description > p:nth-of-type(2) {margin: 1rem 0;}
+    #coach .icons-director {grid-template-columns: minmax(0, 1fr);gap: 1.5rem;padding-top: 1.5rem;}
+    #coach .icon-block {display: grid;grid-template-columns: 3rem minmax(0, 1fr);align-items: center;gap: 1rem;text-align: left;}
+    #coach .icon-block img {width: 2.75rem;height: 2.75rem;max-width: 2.75rem;justify-self: center;}
+    #coach .text-icon {font-size: .9rem;gap: .35rem;}
+    #coach .text-icon > span:first-child {color: var(--yellow);font-size: 1rem;font-weight: 500;}
 }
-
 @media (max-width: 360px) {
-
-    #coach .director-block .wrapper {
-        padding-inline: 1rem;
-    }
-
-    #coach .director-description h4 {
-        font-size: 1.65rem;
-    }
-
-    #coach .director-block #maria-pic {
-        width: 90%;
-    }
-
+    #coach .director-block .wrapper {padding-inline: 1rem;}
+    #coach .director-description h4 {font-size: 1.65rem;}
+    #coach .director-block #maria-pic {width: 90%;}
 }
-
-
-#coach .all-card {
-    align-items: stretch;
+#coach .all-card {align-items: stretch;}
+#coach .coach-card {height: auto;max-height: none;box-sizing: border-box;align-self: stretch;}
+#coach .slider-coach {align-items: center;}
+#coach .coach-card.hidden {display: none;}
+@media (max-width: 600px) {
+    #group-modal {width: calc(100% - 1.5rem);border-radius: 1rem;}
+    .group-modal-content {padding: 1.5rem;gap: 1rem;}
+    .group-modal-info {padding: 1rem;gap: 1rem;}
+    .group-modal-title span {font-size: .65rem;}
+    #modal-group-name {font-size: 2rem;}
+    .modal-coach h4,
+    .modal-clothes h4 {font-size: 1.5rem;}
+    .modal-info-item p {font-size: .9rem;}
+    .modal-clothes p {font-size: .875rem;}
+    #modal-booking {font-size: .9rem;padding: 1rem;}
 }
-
-#coach .coach-card {
-    height: auto;
-    max-height: none;
-    box-sizing: border-box;
-    align-self: stretch;
+@media (max-width: 360px) {
+    .group-modal-content {padding: 1.25rem;}
+    .group-modal-info {grid-template-columns: minmax(0, 1fr);}
 }
-
-#coach .slider-coach {
-    align-items: center;
+@media (prefers-reduced-motion: reduce) {
+    #group-modal[open] {animation: none;}
 }
-
-#coach .coach-card.hidden {
+@media (max-width: 800px) {
+    .studio-video-modal {width: min(94vw, calc(46dvh + 16px));max-width: 94vw;padding: 8px;border-radius: 10px;}
+    .studio-video-header {gap: 10px;margin-bottom: 8px;}
+    .studio-video-header span {font-size: 10px;letter-spacing: 1px;}
+    .studio-video-close {width: 28px;height: 28px;}
+    .studio-video-modal video {max-height: 82dvh;}
+}
+@media (max-width: 480px) {
+    .studio-video-modal {padding: 6px;}
+    .studio-video-header span {font-size: 9px;}
+    .studio-video-close svg {width: 20px;height: 20px;}
+}
+#scroll-to-top {
     display: none;
 }
-@media (max-width: 600px) {
-
-    #group-modal {
-        width: calc(100% - 1.5rem);
-        border-radius: 1rem;
-    }
-
-    .group-modal-content {
-        padding: 1.5rem;
-        gap: 1rem;
-    }
-
-    .group-modal-info {
-        padding: 1rem;
-        gap: 1rem;
-    }
-
-    .group-modal-title span {
-        font-size: .65rem;
-    }
-
-    #modal-group-name {
-        font-size: 2rem;
-    }
-
-    .modal-coach h4,
-    .modal-clothes h4 {
-        font-size: 1.5rem;
-    }
-
-    .modal-info-item p {
-        font-size: .9rem;
-    }
-
-    .modal-clothes p {
-        font-size: .875rem;
-    }
-
-    #modal-booking {
-        font-size: .9rem;
-        padding: 1rem;
-    }
-
+@media (max-width: 800px) {
+    #scroll-to-top {position: fixed;right: 16px;bottom: calc(20px + env(safe-area-inset-bottom, 0px));z-index: 999;display: flex;align-items: center;justify-content: center;width: 46px;height: 46px;padding: 0;background: linear-gradient(135deg,#CCA55A,#AA8846 );color: #1B1B1F;border: none;border-radius: 50%;box-shadow: 0 4px 15px rgba(0, 0, 0, .15);cursor: pointer;opacity: 0;visibility: hidden;pointer-events: none;transform: translateY(15px); transition: opacity .3s ease, visibility .3s ease, transform .3s ease; -webkit-tap-highlight-color: transparent;}
+    #scroll-to-top.visible {opacity: 1;visibility: visible;pointer-events: auto;transform: translateY(0);}
+    #scroll-to-top:active {transform: scale(.9);}
+    #scroll-to-top svg {width: 22px;height: 22px;}
 }
-
-@media (max-width: 360px) {
-
-    .group-modal-content {
-        padding: 1.25rem;
-    }
-
-    .group-modal-info {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-}
-
 @media (prefers-reduced-motion: reduce) {
-
-    #group-modal[open] {
-        animation: none;
-    }
-
+    #scroll-to-top {transition: none;}
 }

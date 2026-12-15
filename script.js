@@ -1,5 +1,4 @@
 function initSchedule() {
-    // ФИЛЬТРАЦИЯ РАСПИСАНИЯ
     const filterButtons = document.querySelectorAll(
         ".schedule-filters button[data-filter]"
     );
@@ -13,7 +12,6 @@ function initSchedule() {
             renderSchedule();
         });
     });
-    // ВЫБОР ДАТЫ
     const dateButton = document.querySelector(
         ".schedule-date-button"
     );
@@ -33,10 +31,8 @@ function initSchedule() {
         ).padStart(2, "0");
         return `${year}-${month}-${day}`;
     }
-    // Проверяем наличие элементов календаря
     if (dateButton && dateInput && dateButtonText) {
         dateInput.value = formatInputDate(selectedDate);
-        // Открытие календаря
         dateButton.addEventListener("click", () => {
             if (typeof dateInput.showPicker === "function") {
                 dateInput.showPicker();
@@ -45,7 +41,6 @@ function initSchedule() {
                 dateInput.click();
             }
         });
-        // Изменение даты
         dateInput.addEventListener("change", () => {
             if (!dateInput.value) return;
             const [year, month, day] = dateInput.value
@@ -60,10 +55,8 @@ function initSchedule() {
             renderSchedule();
         });
     }
-    // ПЕРВОНАЧАЛЬНАЯ ЗАГРУЗКА РАСПИСАНИЯ
     renderSchedule();
 }
-// ВЫДЕЛЕНИЕ ТРЕНИРОВОК ОДНОЙ ГРУППЫ
 const hoverInitialized = new WeakSet();
 function initGroupHover() {
     if (!scheduleGrid || hoverInitialized.has(scheduleGrid)) return;
@@ -94,7 +87,6 @@ function initReveal() {
         "(prefers-reduced-motion: reduce)"
     ).matches) return;
     if (!("IntersectionObserver" in window)) return;
-    // Функция добавления анимации
     function addReveal(selector, animation = "", delay = 0) {
         document.querySelectorAll(selector).forEach(element => {
             element.classList.add("reveal");
@@ -107,7 +99,6 @@ function initReveal() {
             );
         });
     }
-    // ПЕРВЫЙ ЭКРАН
     addReveal(".wrapper-bg", "reveal-fade", 0);
     addReveal("#hero .header", "reveal-top", 100);
     addReveal("#vika-bg", "reveal-right", 200);
@@ -117,20 +108,17 @@ function initReveal() {
     addReveal("#hero .buttons-hero", "", 700);
     addReveal("#hero .advantages-wrapper", "", 850);
     addReveal(".online-button-block", "reveal-fade", 1000);
-    // О СТУДИИ
-addReveal("#about .about-pic > img", "reveal-left", 0);
-addReveal("#about .stroke-list", "reveal-left", 200);
+    addReveal("#about .about-pic > img", "reveal-left", 0);
+    addReveal("#about .stroke-list", "reveal-left", 200);
     addReveal("#about .title", "reveal-right", 100);
     addReveal("#about .title-img", "reveal-right", 200);
     addReveal("#about .about-info > h3", "", 300);
     addReveal("#about .describe", "", 400);
     addReveal("#about .icons-about", "", 500);
     addReveal("#about .black-part-about", "", 200);
-    // НАПРАВЛЕНИЯ
     addReveal("#direction .title", "", 0);
     addReveal("#direction .title-img", "", 100);
     addReveal("#direction .p-style", "", 200);
-    // Последовательное появление карточек
     document.querySelectorAll(".direction-card")
         .forEach((card, index) => {
             card.classList.add("reveal");
@@ -139,31 +127,26 @@ addReveal("#about .stroke-list", "reveal-left", 200);
                 `${index * 150}ms`
             );
         });
-    // РАСПИСАНИЕ
     addReveal("#schedule .title", "", 0);
     addReveal("#schedule .title-img", "", 100);
     addReveal("#schedule .p-style", "", 200);
     addReveal("#schedule .schedule-filters", "", 300);
     addReveal("#schedule .schedule-wrapper", "", 400);
-    // ТРЕНЕРЫ
     addReveal("#coach .title", "", 0);
     addReveal("#coach .title-img", "", 100);
     addReveal("#coach .p-style", "", 200);
     addReveal("#coach .slider-coach", "", 300);
     addReveal("#coach .button-coach", "", 100);
-    // ФОРМА ЗАЯВКИ
     addReveal("#form > img:first-child", "reveal-left", 0);
     addReveal("#form .title", "reveal-right", 100);
     addReveal("#form .title-img", "reveal-right", 200);
     addReveal("#form .p-style", "", 300);
     addReveal("#form .icons-form", "", 400);
     addReveal("#form .contact-form", "", 200);
-    // КОНТАКТЫ
     addReveal("#contacts .title", "", 0);
     addReveal("#contacts .title-img", "", 100);
     addReveal("#contacts .p-style", "", 200);
     addReveal("#contacts .contacts-block", "", 300);
-    // ОТСЛЕЖИВАНИЕ ПОЯВЛЕНИЯ НА ЭКРАНЕ
     const observer = new IntersectionObserver(
         (entries) => {
             entries.forEach(entry => {
@@ -171,7 +154,6 @@ addReveal("#about .stroke-list", "reveal-left", 200);
                     entry.target.classList.add(
                         "reveal-visible"
                     );
-                    // Анимация выполняется только один раз
                     observer.unobserve(entry.target);
                 }
             });
@@ -181,7 +163,6 @@ addReveal("#about .stroke-list", "reveal-left", 200);
             rootMargin: "0px 0px -30px 0px"
         }
     );
-    // Запускаем отслеживание элементов
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
             document.querySelectorAll(".reveal")
@@ -191,7 +172,6 @@ addReveal("#about .stroke-list", "reveal-left", 200);
         });
     });
 }
-// СЛАЙДЕР ТРЕНЕРОВ
 function initCoachSlider() {
     const slider = document.querySelector(".slider-coach");
     if (!slider) return;
@@ -199,58 +179,46 @@ function initCoachSlider() {
     const prevButton = slider.querySelector(".prev");
     const nextButton = slider.querySelector(".next");
     if (cards.length < 3 || !prevButton || !nextButton) return;
-    // Индекс центральной карточки
     let currentIndex = 1;
-    // Общее количество тренеров
     const totalCards = cards.length;
-    // ОБНОВЛЕНИЕ СЛАЙДЕРА
     function updateCoachSlider() {
         const leftIndex =
             (currentIndex - 1 + totalCards) % totalCards;
         const rightIndex =
             (currentIndex + 1) % totalCards;
         cards.forEach((card, index) => {
-            // Удаляем предыдущие состояния
             card.classList.remove(
                 "left",
                 "active",
                 "right",
                 "hidden"
             );
-            // Центральная карточка
             if (index === currentIndex) {
                 card.classList.add("active");
             }
-            // Левая карточка
             else if (index === leftIndex) {
                 card.classList.add("left");
             }
-            // Правая карточка
             else if (index === rightIndex) {
                 card.classList.add("right");
             }
-            // Остальные карточки
             else {
                 card.classList.add("hidden");
             }
         });
     }
-    // СЛЕДУЮЩИЙ ТРЕНЕР
     function nextCoach() {
         currentIndex =
             (currentIndex + 1) % totalCards;
         updateCoachSlider();
     }
-    // ПРЕДЫДУЩИЙ ТРЕНЕР
     function prevCoach() {
         currentIndex =
             (currentIndex - 1 + totalCards) % totalCards;
         updateCoachSlider();
     }
-    // Нажатие на стрелки
     nextButton.addEventListener("click", nextCoach);
     prevButton.addEventListener("click", prevCoach);
-    // НАЖАТИЕ НА БОКОВЫЕ КАРТОЧКИ
     cards.forEach((card, index) => {
         card.addEventListener("click", () => {
             if (
@@ -262,14 +230,11 @@ function initCoachSlider() {
             }
         });
     });
-    // Первоначальная загрузка
     updateCoachSlider();
 }
-// ФОРМА ЗАПИСИ
 function initBooking() {
     const form = document.querySelector("#booking-form");
     if (!form) return;
-    // ВЫБОР: СЕБЯ ИЛИ РЕБЁНКА
     const personInputs = form.querySelectorAll(
         'input[name="person"]'
     );
@@ -296,7 +261,6 @@ function initBooking() {
         input.addEventListener("change", updateChildFields);
     });
     updateChildFields();
-    // ВОЗРАСТ РЕБЁНКА ОТ 5 ДО 18 ЛЕТ
     const ageSelect = document.querySelector("#child-age");
     function getAgeText(age) {
         return `${age} ${plural(age, ["год", "года", "лет"])}`;
@@ -307,7 +271,6 @@ function initBooking() {
         option.textContent = getAgeText(age);
         ageSelect.appendChild(option);
     }
-    // ЗАПОЛНЕНИЕ СПИСКА ГРУПП
     const groupSelect = document.querySelector(
         "#booking-group"
     );
@@ -315,14 +278,12 @@ function initBooking() {
         const sameTime = group.sessions.every(session =>
             session.time === group.sessions[0].time
         );
-        // Если тренировки проходят в одинаковое время
         if (sameTime) {
             const groupDays = group.sessions.map(session =>
                 days[session.day]
             ).join("/");
             return `${groupDays} ${group.sessions[0].time}`;
         }
-        // Если тренировки проходят в разное время
         return group.sessions.map(session =>
             `${days[session.day]} ${session.time}`
         ).join(" / ");
@@ -338,14 +299,12 @@ function initBooking() {
             option.value = group.id;
             option.textContent =
                 `${group.name} ${group.age}+${extra} — ${schedule} — ${places}`;
-            // Заполненные группы нельзя выбрать
             option.disabled = group.places === 0;
             groupSelect.appendChild(option);
         });
     } else {
         console.error("Массив groups не найден");
     }
-    // МАСКА РОССИЙСКОГО НОМЕРА ТЕЛЕФОНА
     const phone = document.querySelector("#booking-phone");
     function formatPhone(value) {
         let digits = value.replace(/\D/g, "");
@@ -383,7 +342,6 @@ function initBooking() {
         phone.value = formatPhone(phone.value);
         phone.setCustomValidity("");
     });
-    // Удаление цифр без застревания на скобках и дефисах
     phone.addEventListener("keydown", event => {
         if (
             event.key === "Backspace" &&
@@ -404,30 +362,86 @@ function initBooking() {
         }
         phone.placeholder = "Номер телефона";
     });
-    // ПРОВЕРКА И ОТПРАВКА ФОРМЫ
-    form.addEventListener("submit", event => {
-        event.preventDefault();
-        const phoneDigits = phone.value.replace(/\D/g, "");
-        if (phoneDigits.length !== 11) {
-            phone.setCustomValidity(
-                "Введите полный номер телефона"
-            );
-            phone.reportValidity();
-            return;
+const submitButton = form.querySelector('button[type="submit"]');
+let isSending = false;
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (isSending) return;
+    const phoneDigits = phone.value.replace(/\D/g, "");
+    if (!/^7\d{10}$/.test(phoneDigits)) {
+        phone.setCustomValidity(
+            "Введите полный номер телефона"
+        );
+        phone.reportValidity();
+        return;
+    }
+    phone.setCustomValidity("");
+    if (!form.reportValidity()) return;
+    const formData = new FormData(form);
+    const data = Object.fromEntries(
+        formData.entries()
+    );
+    const selectedGroup = groups.find(group =>
+        group.id === Number(data.group)
+    );
+    if (!selectedGroup || selectedGroup.places === 0) {
+        alert("Пожалуйста, выберите доступную группу.");
+        return;
+    }
+    const schedule = getGroupSchedule(selectedGroup);
+    const isChild = data.person === "child";
+    const application = {
+        name: `${data.lastName} ${data.firstName}`.trim(),
+        phone: phoneDigits.replace(/^7/, "8"),
+        person: isChild
+            ? "Ребёнка"
+            : "Себя",
+        childName: isChild
+            ? `${data.childLastName} ${data.childFirstName}`.trim()
+            : "",
+        childAge: isChild
+            ? data.childAge
+            : "",
+        direction: selectedGroup.name,
+        group: `${selectedGroup.name} ${selectedGroup.age}+`,
+        groupId: selectedGroup.id,
+        schedule: schedule,
+        comment: "Заявка с сайта студии Полдень",
+        consent: data.personal_consent === "yes"
+    };
+    isSending = true;
+    submitButton.disabled = true;
+    submitButton.classList.add("sending");
+    try {
+        const response = await fetch(
+            "send-application.php",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(application)
+            }
+        );
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+            throw new Error("Ошибка отправки");
         }
-        phone.setCustomValidity("");
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData.entries());
-        // Получаем полную информацию о выбранной группе
-        if (typeof groups !== "undefined") {
-            data.selectedGroup = groups.find(group =>
-                group.id === Number(data.group)
-            );
-        }
-        // Пока выводим данные в консоль
-        console.log("Заявка на тренировку:", data);
-        // Позже здесь подключим отправку в Telegram
-    });
+        form.reset();
+        updateChildFields();
+        document
+            .querySelector("#booking-success")
+            .showModal();
+    } catch (error) {
+        document
+            .querySelector("#booking-error")
+            .showModal();
+    } finally {
+        isSending = false;
+        submitButton.disabled = false;
+        submitButton.classList.remove("sending");
+    }
+});
 }
 document.addEventListener("DOMContentLoaded", () => {
     initSchedule();
@@ -435,33 +449,21 @@ document.addEventListener("DOMContentLoaded", () => {
     initCoachSlider();
     initBooking();
 });
-
-
-
 function equalizeCoachCards() {
     const cards = [...document.querySelectorAll("#coach .coach-card")];
-
     if (!cards.length) return;
-
     const activeCard = cards.find(card =>
         card.classList.contains("active")
     );
-
     if (!activeCard || !activeCard.offsetWidth) return;
-
     const cardWidth = activeCard.offsetWidth;
     let maxHeight = 0;
-
-    // Сбрасываем предыдущую высоту
     cards.forEach(card => {
         card.style.removeProperty("min-height");
         card.style.removeProperty("height");
     });
-
-    // Измеряем каждую карточку, включая скрытые
     cards.forEach(card => {
         const originalStyle = card.getAttribute("style");
-
         card.style.setProperty("display", "block", "important");
         card.style.setProperty("position", "absolute", "important");
         card.style.setProperty("visibility", "hidden", "important");
@@ -472,41 +474,137 @@ function equalizeCoachCards() {
         card.style.setProperty("max-height", "none", "important");
         card.style.setProperty("transform", "none", "important");
         card.style.setProperty("box-sizing", "border-box", "important");
-
         maxHeight = Math.max(maxHeight, card.offsetHeight);
-
-        // Возвращаем исходные стили
         if (originalStyle === null) {
             card.removeAttribute("style");
         } else {
             card.setAttribute("style", originalStyle);
         }
     });
-
-    // Присваиваем всем карточкам максимальную высоту
     cards.forEach(card => {
         card.style.minHeight = `${maxHeight}px`;
     });
 }
-
-
-// После загрузки страницы и изображений
 window.addEventListener("load", equalizeCoachCards);
-
-
-// После загрузки шрифтов
 if (document.fonts) {
     document.fonts.ready.then(equalizeCoachCards);
 }
-
-
-// Пересчёт при изменении размера экрана
 let coachResizeTimer;
-
 window.addEventListener("resize", () => {
     clearTimeout(coachResizeTimer);
-
     coachResizeTimer = setTimeout(() => {
         equalizeCoachCards();
     }, 100);
 });
+function initStudioVideo() {
+    const openButton = document.querySelector(
+        "#open-studio-video"
+    );
+    const modal = document.querySelector(
+        "#studio-video-modal"
+    );
+    const video = document.querySelector(
+        "#studio-video"
+    );
+    const closeButton = document.querySelector(
+        ".studio-video-close"
+    );
+    const errorMessage = document.querySelector(
+        "#studio-video-error"
+    );
+    if (!openButton || !modal || !video || !closeButton) {
+        return;
+    }
+    openButton.addEventListener("click", event => {
+        event.preventDefault();
+        if (modal.open) return;
+        modal.showModal();
+        document.body.classList.add(
+            "studio-video-open"
+        );
+        if (errorMessage) {
+            errorMessage.hidden = true;
+        }
+        video.play().catch(error => {
+            if (
+                error.name === "NotSupportedError" &&
+                errorMessage
+            ) {
+                errorMessage.hidden = false;
+            }
+        });
+    });
+    closeButton.addEventListener("click", () => {
+        modal.close();
+    });
+    modal.addEventListener("click", event => {
+        const rect = modal.getBoundingClientRect();
+        const isOutside =
+            event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom;
+        if (event.target === modal && isOutside) {
+            modal.close();
+        }
+    });
+    modal.addEventListener("close", () => {
+        video.pause();
+        if (video.readyState > 0) {
+            video.currentTime = 0;
+        }
+        document.body.classList.remove(
+            "studio-video-open"
+        );
+        openButton.focus({
+            preventScroll: true
+        });
+    });
+    function showVideoError() {
+        if (errorMessage) {
+            errorMessage.hidden = false;
+        }
+    }
+    video.addEventListener("error", showVideoError);
+    video.querySelectorAll("source").forEach(source => {
+        source.addEventListener("error", showVideoError);
+    });
+}
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        initStudioVideo
+    );
+} else {
+    initStudioVideo();
+}
+function initScrollToTop() {
+    const button = document.querySelector("#scroll-to-top");
+    if (!button) return;
+    function updateButton() {
+        button.classList.toggle(
+            "visible",
+            window.scrollY > 400
+        );
+    }
+    window.addEventListener("scroll", updateButton, {
+        passive: true
+    });
+    button.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches ? "instant" : "smooth"
+        });
+    });
+    updateButton();
+}
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        initScrollToTop
+    );
+} else {
+    initScrollToTop();
+}
