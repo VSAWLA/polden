@@ -586,3 +586,27 @@ select:focus-visible, textarea:focus-visible { outline: 2px solid #AA8846; outli
 @media (prefers-reduced-motion: reduce) {
     #scroll-to-top {transition: none;}
 }
+@media (max-width: 480px) {
+    #hero {position: relative;height: auto;min-height: 0;overflow: hidden;}
+    #hero .header {position: relative;z-index: 5;gap: 1rem;}
+    #hero .header nav {display: flex;flex-wrap: nowrap;justify-content: space-between;align-items: center;width: 100%;max-width: 100%;min-width: 0;box-sizing: border-box;gap: 4px;padding: .4rem 0;font-size: clamp(9px, 2.65vw, 12px);border-bottom: 1px solid rgba(170, 136, 70, .35);}
+    #hero .header nav a {white-space: nowrap;padding: .5rem 0;flex-shrink: 1;}
+    #hero #vika-bg {position: absolute;width: 49%;height: auto;max-width: none;max-height: 17rem;top: 13rem;right: 2%;bottom: auto;object-fit: contain;object-position: center;pointer-events: none;z-index: 1;}
+    #hero .intro {position: relative;z-index: 2;width: 100%;margin-top: 1.75rem;}
+    #hero .intro > img {position: relative;z-index: 2;width: 75%;max-width: 75%;height: auto;transform: none;}
+    #hero .intro > p {width: 49%;max-width: 49%;min-height: 17rem;font-size: .95rem;line-height: 1.45;margin: 1rem 0 0;}
+    #hero .icons-hero {position: relative;z-index: 2;display: grid;grid-template-columns: repeat(2, minmax(0, 1fr));width: 100%;max-width: 100%;gap: 1.25rem .75rem;margin-top: .75rem;font-size: .85rem;line-height: 1.4;}
+    #hero .icons-wrapper {gap: .5rem;justify-content: flex-start;}
+    #hero .icons-wrapper img {width: 1.75rem;height: auto;}
+    #hero .buttons-hero {display: flex;flex-direction: column;width: 100%;max-width: 100%;gap: .75rem;margin-top: 1.25rem;}
+    #hero .buttons-hero button {width: 100%;min-height: 3.25rem;padding: .875rem 1rem;justify-content: center;font-size: .85rem;}
+    #hero .advantages-wrapper {width: 100%;margin-top: 1.5rem;margin-bottom: 1rem;}
+    #hero .advantages {width: 100%;gap: .5rem;font-size: .75rem;}
+    #hero .achievement-block {flex: 1;min-width: 0;gap: .4rem;text-align: center;}
+    #hero .achievement-block > span:first-child {font-size: 1.25rem;}
+}
+@media (max-width: 360px) {
+    #hero #vika-bg {width: 48%;max-height: 15rem;top: 12rem;}
+    #hero .intro > p {font-size: .85rem;min-height: 15rem;}
+    #hero .icons-hero {font-size: .8rem;}
+}
